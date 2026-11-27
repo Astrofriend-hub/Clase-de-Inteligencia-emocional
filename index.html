@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Mind, My Power!</title>
+<style>
+/* ===== Tokens ===== */
+:root{--p:#6c5ce7;--g:#00a884;--r:#e2603f;--y:#ffc94d;--b:#2a8bf2;--ink:#2b2750;--soft:#f3f0ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.45;color:var(--ink);min-height:100vh;
+ background:radial-gradient(circle at 10% 0,#ffe9f3 0,transparent 35%),radial-gradient(circle at 95% 10%,#dff4ff 0,transparent 35%),#faf8ff}
+header{position:sticky;top:0;z-index:5;background:#ffffffee;padding:8px 14px;box-shadow:0 2px 12px #6c5ce722}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{font-weight:900;color:var(--p)}
+#stars{background:var(--y);padding:2px 12px;border-radius:99px;font-weight:700}
+.pb{height:10px;background:#e6e1ff;border-radius:9px;margin:6px 0;overflow:hidden}
+.pb i,.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--b));border-radius:9px;transition:width .5s}
+#nav{display:flex;gap:5px;flex-wrap:wrap}
+#nav button{width:30px;height:30px;border-radius:50%;border:2px solid var(--p);background:#fff;color:var(--p);font-weight:700;cursor:pointer}
+#nav button.cur{background:var(--p);color:#fff}
+#nav button:disabled{opacity:.35;cursor:not-allowed}
+main{max-width:880px;margin:18px auto;padding:0 12px 50px}
+.card{background:#fff;border-radius:26px;padding:24px;box-shadow:0 10px 30px #6c5ce722;animation:pop .45s}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+h1{font-size:2.1rem;margin:.2em 0;color:var(--p)}h2{margin:.2em 0}h3{margin:.8em 0 .4em}
+.small{font-size:.9rem;color:#6d6a8f}
+.hero{text-align:center}.big{font-size:5.5rem;display:inline-block;animation:bob 2.5s infinite}
+.mindy{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+.av{font-size:2.4rem;background:var(--soft);border-radius:50%;width:62px;height:62px;display:grid;place-items:center;flex:none;border:3px solid var(--p)}
+.bub{background:var(--soft);border-radius:6px 20px 20px 20px;padding:12px 16px;flex:1}
+.btn{background:var(--p);color:#fff;border:0;border-radius:16px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;margin:10px 8px 0 0;box-shadow:0 4px 0 #4b3eb5}
+.btn:active{transform:translateY(3px);box-shadow:none}.btn.alt{background:var(--g);box-shadow:0 4px 0 #007a61}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:4px solid var(--y)}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{text-align:left;font:inherit;padding:12px 16px;border-radius:16px;border:3px solid #dcd6ff;background:#fff;cursor:pointer;color:var(--ink);transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--p);background:var(--soft)}
+.opt.sel{border-color:var(--p);background:var(--soft)}
+.opt.ok{border-color:var(--g);background:#e2fbf4}.opt.no{border-color:var(--r);background:#ffece6;animation:shake .4s}
+.opt.miss{border-color:var(--y);background:#fff8e1}
+.why{display:block;font-size:.85rem;margin-top:4px;color:#4a4670}
+.fb{padding:12px 16px;border-radius:16px;margin-top:10px}.fb.good{background:#e2fbf4}.fb.bad{background:#fff3da}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.two{grid-template-columns:1fr}.big{font-size:4rem}}
+.zone{border-radius:18px;padding:12px 16px}.zone.c{background:#e2fbf4}.zone.n{background:#ffece6}
+.zone ul,.fa ul{margin:6px 0;padding-left:20px}
+.note{background:#fff8e1;border-left:6px solid var(--y);padding:10px 14px;border-radius:12px;margin:12px 0}
+.pool,.bucket{min-height:90px;border:3px dashed #cfc8ff;border-radius:18px;padding:10px;margin:10px 0}
+.bucket.can{border-color:var(--g)}.bucket.cant{border-color:var(--r)}
+.chip{display:inline-block;margin:4px;padding:8px 14px;border-radius:99px;border:2px solid var(--p);background:#fff;font:inherit;cursor:grab;color:var(--ink)}
+.chip.sel{background:var(--y)}.chip.bad{border-color:var(--r);background:#ffece6;animation:shake .4s}.chip.good{border-color:var(--g);background:#e2fbf4}
+.ill{font-size:3.6rem;text-align:center}
+.hp,.th{border-radius:16px;padding:12px}.hp{background:#e8f4ff}.th{background:#fff0f6}
+.bar{height:8px;background:#e6e1ff;border-radius:9px;overflow:hidden;margin:4px 0 10px}
+.fa{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.fa>div{border-radius:20px;padding:14px;border:3px solid}
+.F{background:#e8f4ff;border-color:var(--b)}.A{background:#fff3da;border-color:#e6a100}.O{background:#f5ebff;border-color:var(--p)}
+.step{background:var(--soft);border-radius:18px;padding:12px 16px;margin:8px 0;animation:pop .4s}
+textarea,input[type=text]{width:100%;font:inherit;padding:10px;border-radius:12px;border:3px solid #dcd6ff;margin:4px 0 10px}
+.badge{font-size:4rem;text-align:center}
+.days{display:flex;gap:10px;flex-wrap:wrap}.days label{background:var(--soft);padding:10px 14px;border-radius:14px;cursor:pointer}
+.days input{width:22px;height:22px;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,.btn,.noprint{display:none!important}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><span class="logo">🧠 My Mind, My Power!</span><span id="stars">⭐ 0</span>
+ <button class="btn" style="margin:0;padding:6px 14px" onclick="restart()">↺ Restart</button></div>
+ <div class="pb"><i id="prog" style="width:0"></i></div>
+ <nav id="nav" aria-label="Modules"></nav>
+</header>
+<main id="app"></main>
+
+<script>
+/* ===================== Helpers & state ===================== */
+const $=s=>document.querySelector(s);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const st={m:0,max:0,stars:0,mood:""};
+const TITLES=["Welcome","Control Zone","Not Defined","Detective","Game","3 Lenses","Choose","4-Step Tool","Final","Reflect","Weekly"];
+const mindy=t=>`<div class="mindy"><div class="av">🕵️</div><div class="bub"><b>MINDY:</b> ${t}</div></div>`;
+function star(n){st.stars+=n;$("#stars").textContent="⭐ "+st.stars}
+function nxt(el,label){const b=document.createElement("button");b.className="btn alt";b.textContent=label||"Next module ➜";b.onclick=()=>go(st.m+1);el.appendChild(b);b.scrollIntoView({behavior:"smooth",block:"center"})}
+function go(i){
+  st.m=i;st.max=Math.max(st.max,i);
+  $("#nav").innerHTML=TITLES.map((t,k)=>`<button title="${t}" class="${k==i?"cur":""}" ${k>st.max?"disabled":""} onclick="go(${k})">${k+1}</button>`).join("");
+  $("#prog").style.width=(i/(TITLES.length-1)*100)+"%";
+  $("#app").innerHTML='<section class="card" id="box"></section>';
+  MODS[i]($("#box"));window.scrollTo(0,0);
+}
+function restart(){if(confirm("Start the whole mission again?")){st.stars=0;st.max=0;st.mood="";star(0);go(0)}}
+
+/* ===================== Generic quiz engine =====================
+ q = {ctx, q, o:[options], c:index or [indexes] (default 0), e:explanation}
+ Options are shuffled on screen. done(score,total) runs at the end. */
+function quiz(el,qs,done,label){
+  let i=0,sc=0;
+  (function show(){
+    const q=qs[i],good=[].concat(q.c||0);
+    el.innerHTML=`<div class="small">${label||"Question"} ${i+1} / ${qs.length}</div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>${q.ctx||""}<h3>${q.q}</h3>
+    <div class="opts">${shuf(q.o.map((t,k)=>k)).map(k=>`<button class="opt" data-k="${k}">${q.o[k]}</button>`).join("")}</div><div class="fbx"></div>`;
+    el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k,ok=good.includes(k);
+      el.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(good.includes(+x.dataset.k))x.classList.add("ok")});
+      if(ok){sc++;star(1)}else b.classList.add("no");
+      const f=el.querySelector(".fbx");
+      f.innerHTML=`<div class="fb ${ok?"good":"bad"}">${ok?"✅ Great thinking!":"💡 Not quite, let's learn!"} ${q.e}</div>`;
+      const n=document.createElement("button");n.className="btn";n.textContent=i<qs.length-1?"Next ➜":"Finish ✔";
+      n.onclick=()=>{++i<qs.length?show():done(sc,qs.length)};f.appendChild(n);n.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+  })();
+}
+
+/* ===================== MODULE 1 — Welcome ===================== */
+const MOODS=[["😄","Happy","Wonderful! Happy energy is great for exploring. Let's use it!"],["😌","Calm","Nice. A calm mind is perfect for detective work."],["🤔","Curious","Great! Curious detectives find the best clues."],["😬","Nervous","That's okay. Many detectives feel nervous before a mission. We'll go step by step."],["😢","Sad","Thank you for telling me. Sad feelings are welcome here. We'll go gently."],["🤩","Excited","Awesome! Hold on to that excitement, our mission is starting!"]];
+function m1(el){
+  el.innerHTML=`<div class="hero"><div class="big">🕵️</div><h1>MY MIND, MY POWER! 🧠</h1><h2>What others do doesn't define who I am!</h2></div>
+  ${mindy("Today, you are going to become an Emotional Detective! You will learn how to understand your feelings, discover the difference between facts, assumptions and opinions, and learn why other people's actions do not define your worth.")}
+  <div class="note">🎒 Today: 🎮 Control Zone · 🔎 Fact, Assumption, Opinion · 🧩 Games · 🛠️ My 4-step tool · 🏆 Final mission</div>
+  <div style="text-align:center"><button class="btn" id="go1">🚀 START MY MISSION</button></div><div id="mood" hidden></div>`;
+  $("#go1").onclick=()=>{$("#go1").hidden=true;const m=$("#mood");m.hidden=false;
+    m.innerHTML=`<h3>How do you feel right now?</h3><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${MOODS.map((x,k)=>`<button class="opt" data-k="${k}" style="font-size:1.2rem">${x[0]} ${x[1]}</button>`).join("")}</div><div id="rx"></div>`;
+    m.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      m.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+      const x=MOODS[+b.dataset.k];st.mood=x[1];$("#rx").innerHTML=mindy(x[2]+" There are no wrong feelings. 💛");
+      if(!$("#cont")){const c=document.createElement("button");c.id="cont";c.className="btn alt";c.textContent="Continue ➜";c.onclick=()=>go(1);m.appendChild(c)}});};
+}
+
+/* ===================== MODULE 2 — Control Zone ===================== */
+const CARDS=[["My actions",1],["My friend's opinion",0],["Asking for help",1],["Someone else's decision",0],["My words",1],["Someone else's behavior",0],["My boundaries",1],["What other people think about me",0],["My effort",1],["Another person's reaction",0]];
+function m2(el){
+  el.innerHTML=`<h2>🎮 THE CONTROL ZONE</h2><p class="small">What can I control and what can't I control?</p>
+  ${mindy("Some things are in our hands. Others are in other people's hands!")}
+  <div class="two"><div class="zone c"><b>✅ I CAN CONTROL</b><ul><li>My words</li><li>My actions</li><li>My decisions</li><li>My attitude</li><li>My reactions</li><li>My boundaries</li><li>Asking for help</li></ul></div>
+  <div class="zone n"><b>🚫 I CAN'T CONTROL</b><ul><li>What other people think</li><li>What other people say</li><li>Other people's opinions</li><li>Other people's decisions</li><li>Other people's behavior</li></ul></div></div>
+  <div class="note">💛 Important: you can feel any emotion. You can't always control how you feel at first, and that's normal. What you can learn is strategies for how to respond. And nobody should have to put up with mean treatment: setting a boundary and asking for help are things you CAN do.</div>
+  <h3>Game: sort the cards</h3><p class="small">Drag a card into a box, or tap a card and then tap a box. Tap a placed card to take it back.</p>
+  <div class="pool drop" data-z="pool"></div>
+  <div class="two"><div class="bucket can drop" data-z="1"><b>✅ CAN CONTROL</b><div class="slot"></div></div><div class="bucket cant drop" data-z="0"><b>🚫 CAN'T CONTROL</b><div class="slot"></div></div></div>
+  <button class="btn" id="chk">Check my answers ✔</button><button class="btn alt" id="rst">Try again ↺</button><div id="res"></div>`;
+  let sel=null;const pool=el.querySelector(".pool");
+  const put=(c,z)=>(z.querySelector(".slot")||z).appendChild(c);
+  const fill=()=>{pool.innerHTML="";sel=null;$("#res").innerHTML="";shuf(CARDS).forEach(([t,v])=>{const c=document.createElement("button");c.className="chip";c.textContent=t;c.draggable=true;c.dataset.v=v;
+    c.ondragstart=e=>{e.dataTransfer.setData("text","x");sel=c};
+    c.onclick=e=>{e.stopPropagation();c.classList.remove("bad","good");
+      if(c.parentElement.classList.contains("slot")){pool.appendChild(c);return}
+      if(sel)sel.classList.remove("sel");sel=sel===c?null:c;if(sel)c.classList.add("sel")};pool.appendChild(c)})};
+  el.querySelectorAll(".drop").forEach(z=>{z.ondragover=e=>e.preventDefault();z.ondrop=e=>{e.preventDefault();if(sel){sel.classList.remove("sel");put(sel,z);sel=null}};
+    z.onclick=()=>{if(sel){sel.classList.remove("sel");put(sel,z);sel=null}}});
+  fill();$("#rst").onclick=fill;
+  $("#chk").onclick=()=>{
+    if(pool.children.length)return $("#res").innerHTML='<div class="fb bad">Place all the cards first! 🙂</div>';
+    let ok=0;el.querySelectorAll(".chip").forEach(c=>{const z=c.closest(".bucket").dataset.z;if(z==c.dataset.v){ok++;c.classList.add("good")}else c.classList.add("bad")});
+    $("#res").innerHTML=`<div class="fb ${ok==10?"good":"bad"}"><b>${ok} / 10 correct.</b> ${ok==10?"🎉 Perfect! You are a Control Zone expert.":"Red cards are in the wrong box. Tap them to move them and check again!"}<br>
+    Remember: <b>my</b> words, actions, effort, boundaries and asking for help are mine to choose. What people think, decide, do or react is theirs. 🌈</div>`;
+    if(ok==10){star(5);if(!$("#n2"))nxt($("#res")).id="n2"}};
+}
+
+/* ===================== MODULE 3 — Not defined by others ===================== */
+const S3=[["😆","A classmate laughs after you answer a question.","Everyone thinks I'm stupid.","Balanced thought: \"I don't know why they laughed. One laugh doesn't prove anything about my mind.\" If someone laughs to hurt you, that's not okay and you can tell an adult."],
+["🙋","Your friend doesn't say hello to you today.","My friend doesn't like me anymore.","Balanced thought: \"Maybe my friend was tired or distracted. I can say hi later and ask.\""],
+["🎨","Someone says your drawing is ugly.","My drawings are terrible.","\"Ugly\" is one person's opinion about one drawing. Unkind words can hurt, and you can say \"Please be kind\", and keep drawing!"],
+["👥","A classmate doesn't choose you for a team.","I'm not good enough.","Maybe they chose quickly or picked close friends. One choice doesn't measure your worth. If you are left out again and again, tell a trusted adult."],
+["😠","Someone speaks to you in an unfriendly way.","I don't deserve respect.","You DO deserve respect! Unfriendly words show THEIR behavior, not your worth. You can say \"Please speak kindly\" and ask an adult for help."]];
+function m3(el){
+  el.innerHTML=`<h2>🌟 WHAT OTHER PEOPLE DO DOESN'T DEFINE ME!</h2>
+  <div class="note"><b>"Someone else's behavior is a choice they make. It is not a measurement of your worth."</b></div>
+  <ul><li>Someone being rude doesn't mean you are worthless.</li><li>Someone laughing doesn't automatically mean they are laughing at you.</li><li>Someone not inviting you doesn't mean nobody likes you.</li><li>Someone criticizing your work doesn't mean you are bad at everything.</li><li>Making a mistake doesn't mean you are stupid.</li><li>You can learn from mistakes without being unkind to yourself.</li></ul>
+  ${mindy("Careful: this doesn't mean every behavior is okay! Some things ARE disrespectful. You can notice it, set a boundary and ask for help.")}
+  <h3>WHAT HAPPENED vs. WHAT I THINK</h3><div id="q"></div><button class="btn" id="s3">Start the scenarios ➜</button>`;
+  $("#s3").onclick=()=>{$("#s3").remove();
+    quiz($("#q"),S3.map(s=>({ctx:`<div class="ill">${s[0]}</div><div class="two"><div class="hp">📍 <b>WHAT HAPPENED</b><br>${s[1]}</div><div class="th">💭 <b>WHAT I THINK</b><br>"${s[2]}"</div></div>`,
+      q:"Does this situation prove your thought?",o:["No. It's a conclusion, not a fact.","Yes, it's a fact. It's definitely true.","Yes, because I feel it very strongly."],e:s[3]})),
+      (sc,n)=>{$("#q").innerHTML=mindy(`You got ${sc} / ${n}! Remember: a feeling is real, but the thought behind it needs checking. 🔍`);nxt($("#q"))},"Scenario")};
+}
+
+/* ===================== MODULE 4 — Fact / Assumption / Opinion ===================== */
+function m4(el){
+  const D=[["F","🔬","FACT","A fact is something that happened and can be observed, checked or verified.",["Maria left the classroom.","John didn't answer my question.","Peter broke his pencil."],["The teacher wrote three words on the board.","My friend said, \"I don't want to play right now.\""]],
+  ["A","🧐","ASSUMPTION","An assumption is something we think might be true, but we haven't checked it yet.",["Maria left because she is angry with me.","John didn't answer because he doesn't like me.","Peter broke my pencil because he wanted to annoy me."],["The teacher thinks I'm bad at math.","My friend doesn't want to play because I'm boring."]],
+  ["O","💭","OPINION","An opinion is what someone thinks, believes, likes or feels about something. Different people can have different opinions.",["Blue is the best color.","This game is boring.","I think this movie is amazing."],["This drawing is beautiful.","Soccer is more fun than basketball."]]];
+  el.innerHTML=`<h2>🔎 THE EMOTIONAL DETECTIVE</h2><p class="small">Fact, Assumption or Opinion?</p>${mindy("These three words are your detective tools. Open each card!")}
+  <div class="fa">${D.map((d,k)=>`<div class="${d[0]}"><div class="ill">${d[1]}</div><h3 style="text-align:center">${d[2]}</h3><p>${d[3]}</p><ul>${d[4].map(x=>`<li>${x}</li>`).join("")}</ul><ul class="more" id="mo${k}" hidden>${d[5].map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn" data-k="${k}" style="padding:6px 12px">Show more examples ✨</button></div>`).join("")}</div>
+  <div class="note">⚠️ An assumption can be true or false. We need proof before we call it a fact. A fact says <b>what happened</b>; an assumption guesses <b>why</b>.</div>`;
+  el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const u=$("#mo"+b.dataset.k);u.hidden=!u.hidden;b.textContent=u.hidden?"Show more examples ✨":"Hide examples"});
+  nxt(el);
+}
+
+/* ===================== MODULE 5 — Classification game ===================== */
+const FAO=["Fact","Assumption","Opinion"];
+const R5=[["ROUND 1 — EASY",[
+["Camila didn't say hello this morning.",0,"You can see and check it: she didn't say hello."],
+["Camila didn't say hello because she doesn't like me.",1,"\"Because she doesn't like me\" is a guess about her reasons. We haven't checked."],
+["Camila is the nicest girl in school.",2,"\"Nicest\" is what someone thinks. Another person could disagree."],
+["Peter is wearing a blue shirt.",0,"You can look and check the color."],
+["Peter looks angry because he hates everyone.",1,"We can see his face, but \"he hates everyone\" is a guess about his thoughts."],
+["Chocolate ice cream is the best.",2,"Favorite flavors are personal. Different people like different things."]]],
+["ROUND 2 — MEDIUM",[
+["My classmate laughed after my answer.",0,"The laugh was seen and heard. It's what happened."],
+["My classmate laughed because my answer was ridiculous.",1,"Why they laughed is unknown. Maybe they remembered a joke."],
+["I think my classmate is rude.",2,"It's a judgment about a person, so it's an opinion. It can feel true, but others might see it differently. If someone is really unkind, you can still set a boundary."],
+["My friend didn't come to my birthday party.",0,"It can be checked: the friend wasn't there."],
+["My friend didn't come because I am unimportant.",1,"It's a guess about why. Maybe the friend was sick. And it is never a fact about your worth."],
+["Birthdays are the most fun celebrations.",2,"\"Most fun\" is a feeling. Not everyone agrees."]]],
+["ROUND 3 — CHALLENGE",[
+["The teacher asked me to correct my homework.",0,"It happened and can be checked. Correcting is part of learning."],
+["The teacher thinks I am not intelligent.",1,"We can't read the teacher's mind. A correction doesn't mean \"not intelligent\"."],
+["Correcting homework is boring.",2,"\"Boring\" is a feeling. Others may enjoy it."],
+["Sarah walked away while I was talking.",0,"It was seen. It describes an action, not a reason."],
+["Sarah walked away because she doesn't respect me.",1,"\"Doesn't respect me\" is a guess about her reasons. Maybe she was in a hurry. You can ask her."],
+["I think Sarah's behavior was disrespectful.",2,"Even though it says \"I think\", the real meaning is a judgment (\"disrespectful\"), so it's an opinion. The fact is: she walked away."]]]];
+let tot5=0;
+function m5(el){tot5=0;round(el,0)}
+function round(el,r){
+  if(r==3){el.innerHTML=`<h2>🧩 Game complete!</h2>${mindy(`You scored ${tot5} / 18! You are thinking like a real detective. 🎉`)}`;return nxt(el)}
+  const R=R5[r];
+  el.innerHTML=`<h2>🧩 MINDY'S CLASSIFICATION GAME</h2><h3>${R[0]}</h3><p>Is each sentence a Fact, an Assumption or an Opinion? Think about the real meaning!</p><div id="g"></div>`;
+  quiz($("#g"),R[1].map(x=>({ctx:`<div class="note" style="font-size:1.3rem">"${x[0]}"</div>`,q:"This sentence is a...",o:FAO.map(f=>f),c:x[1],e:x[2]})),
+   (sc,n)=>{tot5+=sc;el.innerHTML=`<h2>${R[0]} finished!</h2>${mindy(`${sc} / ${n} in this round. Total: ${tot5}.`)}`;const b=document.createElement("button");b.className="btn";b.textContent=r<2?"Next round ➜":"See results ➜";b.onclick=()=>round(el,r+1);el.appendChild(b)},"Sentence");
+}
+
+/* ===================== MODULE 6 — Samuel's story ===================== */
+const SC=[
+{i:"🧒🏫",q:"SCENE 1 — What happened? Tap ALL the FACTS.",h:"Careful: some choices are not facts!",o:[
+["Three classmates were talking and laughing.",1,"Seen and heard ✔"],["Samuel approached them.",1,"It happened ✔"],["They stopped talking for a moment.",1,"It happened ✔"],["One child looked away.",1,"It was seen ✔"],["They continued walking.",1,"It happened ✔"],
+["They were talking about him.",0,"That's a guess, not a fact."],["They don't like him.",0,"That's a guess about feelings."]]},
+{i:"💭😟",q:"SCENE 2 — What is Samuel assuming? Tap ALL the ASSUMPTIONS.",h:"Assumptions are guesses we haven't checked.",o:[
+["They were talking about him.",1,"Assumption: Samuel doesn't know what they said."],["They don't like him.",1,"Assumption: no proof yet."],["They think he is weird.",1,"Assumption: he can't read their minds."],
+["The children stopped talking for a moment.",0,"That's a fact (it happened)."],["One child looked away.",0,"That's a fact (it was seen)."]]},
+{i:"🔍🤔",q:"SCENE 3 — What else could be happening? Tap all the possibilities.",h:"There is more than one story!",o:[
+["They were talking about something else.",1,"Possible! Many things can be funny."],["They were finishing a private conversation.",1,"Possible! Some talks are private, and that's not about Samuel."],["They were distracted.",1,"Possible! Maybe they were thinking of something else."],["They didn't know what to say.",1,"Possible! Sometimes people feel shy."],["They might have been talking about Samuel, but he doesn't know what they said.",1,"Possible too, and still he doesn't know what they said or why."]]},
+{i:"💪🧒",q:"SCENE 4 — What could Samuel do? Tap the helpful ideas.",h:"You can pick several.",o:[
+["Ask calmly, \"What were you talking about?\"",1,"Asking gives real information."],["Talk to another classmate.",1,"Connecting with others helps you feel included."],["Observe whether this happens repeatedly.",1,"One moment is different from a pattern."],["Talk to a trusted adult if he feels excluded or mistreated repeatedly.",1,"Repeated exclusion is NOT okay. Asking for help is brave and smart."],["Tell himself, \"I don't know the whole story yet.\"",1,"This calms the mind and stops jumping to conclusions."]]}];
+function m6(el){
+  el.innerHTML=`<h2>🕵️ THE THREE LENSES</h2><h3>SAMUEL'S PLAYGROUND STORY</h3>
+  <div class="note">Samuel arrives at the playground. He sees three classmates talking and laughing. When Samuel approaches, the children stop talking for a moment. One child looks away, and the three classmates continue walking.<br><br>Samuel thinks: <i>"They were talking about me. They don't like me. They think I'm weird."</i><br>Samuel feels sad and walks away.</div>
+  <div class="ill">🏞️🧒👧🧑 😢</div><div id="sc"></div><button class="btn" id="s6">Help Samuel ➜</button>`;
+  $("#s6").onclick=()=>{$("#s6").remove();scene($("#sc"),0)};
+}
+function scene(el,i){
+  const s=SC[i];
+  el.innerHTML=`<div class="ill">${s.i}</div><h3>${s.q}</h3><p class="small">${s.h}</p><div class="opts">${s.o.map((o,k)=>`<button class="opt" data-k="${k}">${o[0]}<span class="why"></span></button>`).join("")}</div><button class="btn" id="ck">Check ✔</button><div id="f6"></div>`;
+  const B=[...el.querySelectorAll(".opt")];B.forEach(b=>b.onclick=()=>b.classList.toggle("sel"));
+  $("#ck").onclick=()=>{
+    const sel=B.filter(b=>b.classList.contains("sel"));if(!sel.length)return $("#f6").innerHTML='<div class="fb bad">Pick at least one answer 🙂</div>';
+    let perfect=true;
+    B.forEach((b,k)=>{const o=s.o[k],on=b.classList.contains("sel");b.disabled=true;b.classList.remove("sel");
+      if(on&&o[1])b.classList.add("ok");else if(on&&!o[1]){b.classList.add("no");perfect=false}else if(!on&&o[1]&&i<2){b.classList.add("miss");perfect=false}else if(!on&&o[1])b.classList.add("miss");
+      b.querySelector(".why").textContent=(!on&&o[1]&&i<2?"You missed this one: ":"")+o[2]});
+    if(perfect)star(2);
+    $("#ck").remove();
+    $("#f6").innerHTML=`<div class="fb ${perfect?"good":"bad"}">${perfect?"✅ Excellent detective work!":"💡 Look at the colors: green = right, red = not this time, yellow = you can also consider it."}${i==3?"<br>🛡️ If something hurts or keeps happening, telling a trusted adult is always a good choice.":""}</div>`;
+    const n=document.createElement("button");n.className="btn alt";n.textContent=i<3?"Next scene ➜":"Next module ➜";n.onclick=()=>i<3?scene(el,i+1):go(st.m+1);$("#f6").appendChild(n);n.scrollIntoView({behavior:"smooth",block:"center"})};
+}
+
+/* ===================== MODULE 7 — Choose your response ===================== */
+/* [emoji, situation, fact(first=correct + 2 wrong), assumption(first=correct + 2 wrong), action(first=correct + 3 wrong), explanation] */
+const S7=[
+["📝","A classmate says your work is terrible.",["The classmate said, \"Your work is terrible.\"","The classmate hates me.","My work is terrible."],["Everyone thinks I'm bad at everything.","The classmate used words about my work.","I showed my work."],["Ask, \"What can I improve?\" and decide if the feedback is helpful.","Decide I'm bad at everything.","Say something mean back.","Never show my work again."],"Asking questions turns a hurtful comment into information. You can also say, \"Please say it kindly.\""],
+["🚶","A friend walks past you without saying hello.",["My friend walked past and didn't say hello.","My friend is ignoring me on purpose.","My friend doesn't like me anymore."],["My friend is ignoring me on purpose.","My friend walked past me.","It happened at school."],["Say hi later and ask, \"Is everything okay?\"","Stop talking to my friend forever.","Tell everyone my friend is mean.","Decide that I'm unlovable."],"Asking checks the guess. Maybe your friend was distracted."],
+["😟","Someone pushes another child and laughs.",["A child pushed another child and laughed.","The child is a bad person forever.","The pushed child deserved it."],["The child pushed because they hate that kid.","Someone was pushed.","The child laughed."],["Check, if it's safe, that the child is okay and tell a teacher or trusted adult right away.","Laugh too.","Ignore it: it's not my problem.","Push the child back."],"Pushing can hurt. Telling an adult is helping, not \"telling tales\". Don't put yourself in danger."],
+["📚","The teacher tells you that you need to practice reading more.",["The teacher said I need to practice reading more.","The teacher thinks I'm stupid.","I will never read well."],["The teacher thinks I'm not smart.","The teacher gave me advice.","The teacher spoke to me."],["Ask the teacher for tips and make a small practice plan.","Stop reading.","Get angry at the teacher.","Pretend I didn't hear it."],"Practice advice is about a skill that grows, not about your worth."],
+["💬","Someone disagrees with your opinion.",["Someone said they disagree with my opinion.","That person is wrong.","They don't like me."],["They don't respect me because they disagree.","They gave a different opinion.","We were talking."],["Listen, share my reason calmly and accept that people can think differently.","Insist until they agree.","Stop being friends.","Change my opinion only to please them."],"Different opinions are normal. You can learn from others and still choose what you think."],
+["😔","A classmate repeatedly makes fun of your mistakes.",["A classmate makes fun of my mistakes again and again.","My mistakes are shameful.","It's my fault they do it."],["I deserve it because I make mistakes.","It happens repeatedly.","A classmate talked about my mistakes."],["Tell the classmate to stop and tell a trusted adult. Repeated teasing is not okay.","Keep quiet and hope it ends.","Make fun of them back.","Believe it and try to be perfect."],"Repeated teasing is not your fault. You can set a boundary AND ask for adult support. Mistakes are normal."]];
+function m7(el){
+  const qs=[];S7.forEach(s=>{const ctx=`<div class="ill">${s[0]}</div><div class="note"><b>${s[1]}</b></div>`;
+    qs.push({ctx,q:"WHAT IS THE FACT?",o:s[2],e:"A fact can be seen, heard or checked."});
+    qs.push({ctx,q:"WHAT COULD BE AN ASSUMPTION?",o:s[3],e:"An assumption is a guess we haven't checked."});
+    qs.push({ctx,q:"WHAT CAN I DO?",o:s[4],e:s[5]})});
+  el.innerHTML=`<h2>🎭 CHOOSE YOUR RESPONSE!</h2>${mindy("6 situations, 3 questions each: Fact, Assumption, Action. Think carefully!")}<div id="q7"></div>`;
+  quiz($("#q7"),qs,(sc,n)=>{$("#q7").innerHTML=mindy(`${sc} / ${n}! Calm words, questions, boundaries and asking adults for help are all ways to take care of yourself. 💪`);nxt($("#q7"))},"Step");
+}
+
+/* ===================== MODULE 8 — 4-step tool ===================== */
+function m8(el){
+  const ST=[["🛑 STEP 1 — STOP","What am I feeling?","I feel sad and confused."],["🔎 STEP 2 — IDENTIFY","What actually happened? Fact, assumption or opinion?","Fact: my friend sat at another table. Assumption: \"She doesn't like me.\""],["✅ STEP 3 — CHECK","Do I have evidence? Could there be another explanation? Do I need to ask someone?","No evidence yet. Maybe she wanted to finish a project. I can ask."],["💪 STEP 4 — RESPOND","What can I do to take care of myself?","I'll ask, \"Is everything okay?\" If it feels bad, I'll talk to a trusted adult."]];
+  el.innerHTML=`<h2>🛠️ MY 4-STEP EMOTIONAL TOOL</h2>${mindy("Guided example: <i>\"My friend didn't sit with me at lunch.\"</i>")}<div id="stp"></div><button class="btn" id="sn">Show Step 1 ➜</button><div id="pr"></div>`;
+  let i=0;$("#sn").onclick=()=>{const s=ST[i],d=document.createElement("div");d.className="step";d.innerHTML=`<b>${s[0]}</b><br><i>${s[1]}</i><br>👉 ${s[2]}`;$("#stp").appendChild(d);i++;
+    if(i<4)$("#sn").textContent=`Show Step ${i+1} ➜`;else{$("#sn").remove();
+      $("#pr").innerHTML=`<div class="note">Response ideas: ask a question · speak calmly · set a boundary · walk away from an unsafe situation · ask a trusted adult · give myself time to think.</div><h3>Now YOU try!</h3><div id="q8"></div>`;
+      const ctx='<div class="ill">📚😆</div><div class="note"><b>A classmate laughed when you dropped your books.</b></div>';
+      quiz($("#q8"),[{ctx,q:"STEP 1 — STOP: What am I feeling?",o:["Embarrassed","Angry","Worried","Confused"],c:[0,1,2,3],e:"Every feeling is okay! Naming it helps your brain calm down."},
+        {ctx,q:"STEP 2 — IDENTIFY: What is the FACT?",o:["A classmate laughed when I dropped my books.","They think I'm clumsy.","They are mean."],e:"Only the first one can be seen and checked."},
+        {ctx,q:"STEP 3 — CHECK: Do I have evidence that they were laughing AT me?",o:["Not yet. I would need to check.","Yes, because I felt bad.","Yes, everybody does that."],e:"Feelings are real, but they are not proof. I can ask or watch what happens next."},
+        {ctx,q:"STEP 4 — RESPOND: Which response takes care of me?",o:["Take a breath, say calmly \"That felt bad, please don't laugh\", and tell an adult if it continues.","Throw the books.","Hide and never come back.","Laugh louder than them."],e:"Calm words + a boundary + adult support if needed: that's the 4-step tool!"}],
+        (sc,n)=>{$("#q8").innerHTML=mindy(`You used the whole tool! ${sc} / ${n} 🛠️`);nxt($("#q8"))},"Step")}};
+}
+
+/* ===================== MODULE 9 — Final mission ===================== */
+const Q9=[
+{q:"What is a FACT?",o:["Something that happened and can be checked.","What someone thinks is best.","A guess about why something happened."],e:"A fact can be observed, checked or verified."},
+{q:"True or false: If someone is rude to me, it means I am worthless.",o:["True","False"],c:1,e:"False. Someone's behavior is their choice. It doesn't measure your worth."},
+{q:"Classify: \"Sara left because she is angry at me.\"",o:FAO,c:1,e:"It's a guess about WHY. We haven't checked."},
+{q:"Classify: \"Pizza is the best food.\"",o:FAO,c:2,e:"\"Best\" is what someone likes or thinks."},
+{q:"Classify: \"Tom didn't answer my question.\"",o:FAO,c:0,e:"It happened and can be checked."},
+{q:"A friend didn't say hello. What is a good first step?",o:["Think of other reasons and maybe ask calmly.","Decide my friend hates me.","Never talk to my friend again."],e:"Checking before concluding protects your feelings and your friendships."},
+{q:"True or false: I can control what other people think of me.",o:["True","False"],c:1,e:"False. I control my words and actions, not other people's thoughts."},
+{q:"Which thing CAN you control?",o:["My words and actions.","Other people's opinions.","What others do."],e:"My words, actions, effort and boundaries are mine."},
+{q:"A classmate makes fun of you again and again. What can you do?",o:["Say \"Stop\" and ask a trusted adult for help.","Stay silent forever.","Believe what they say."],e:"Repeated teasing is not okay. Asking for help is a way to take care of yourself."},
+{q:"True or false: If I feel something strongly, the thought behind it is always true.",o:["True","False"],c:1,e:"False. Feelings are real, but thoughts need checking."},
+{q:"Classify: \"I think the test was boring.\"",o:FAO,c:2,e:"Even if it's not obvious, \"boring\" is a feeling about the test, so it's an opinion."},
+{q:"Step 3 of my tool is CHECK. What do I ask?",o:["Do I have evidence? Is there another explanation?","Who can I blame?","How can I win?"],e:"Checking is detective work."},
+{q:"Which is a balanced thought after a mistake?",o:["I made a mistake. I can learn from it.","I'm stupid.","I never do anything right."],e:"You can learn from mistakes without being unkind to yourself."}];
+function m9(el){
+  el.innerHTML=`<h2>🏆 FINAL MISSION</h2>${mindy("13 questions. It's not a race: it's a chance to show what you learned!")}<div id="q9"></div>`;
+  quiz($("#q9"),Q9,(sc,n)=>{
+    const p=Math.round(sc/n*100),B=p>=90?["🏆","Emotional Intelligence Champion"]:p>=70?["🧠","Mind Master"]:p>=50?["🔎","Thought Detective"]:["🧭","Emotional Explorer"];
+    const msg=p>=70?"Amazing work! You think carefully and you are kind to yourself.":"Great effort! Every detective keeps practicing. Come back to any module and try again. 💛";
+    $("#q9").innerHTML=`<div class="badge">${B[0]}</div><h2 style="text-align:center">${B[1]}</h2>
+    <div class="two"><div class="note">⭐ Total score: <b>${sc*10} / ${n*10}</b></div><div class="note">📊 Percentage: <b>${p}%</b></div><div class="note">✅ Correct: <b>${sc}</b></div><div class="note">🌱 To practice: <b>${n-sc}</b></div></div>
+    ${mindy(msg)}<h3>Skills you practiced</h3><ul><li>Seeing that other people's behavior doesn't define my worth</li><li>Telling facts, assumptions and opinions apart</li><li>Checking thoughts before believing them</li><li>Responding with calm words, boundaries and adult help</li></ul>`;
+    nxt($("#q9"))},"Question");
+}
+
+/* ===================== MODULE 10 — Reflection ===================== */
+const REF=["Today I learned that...","A fact is...","An assumption is...","An opinion is...","When someone makes me feel uncomfortable, I can...","Something I can control is...","Something I cannot control is...","One thing I like about myself is..."];
+function m10(el){
+  el.innerHTML=`<h2>🌈 MY PERSONAL REFLECTION</h2>${mindy("Finish each sentence with your own words. Your answers stay on your screen only.")}
+  ${REF.map((r,k)=>`<label for="r${k}"><b>${r}</b></label><textarea id="r${k}" rows="2"></textarea>`).join("")}
+  <button class="btn" id="sm">Show my summary ✨</button><div id="sum"></div>`;
+  $("#sm").onclick=()=>{star(1);$("#sum").innerHTML=`<div class="note"><h3>My summary</h3>${REF.map((r,k)=>`<p><b>${r}</b> ${($("#r"+k).value||"<i>(not answered yet)</i>").replace(/</g,"&lt;")}</p>`).join("")}</div>`;
+    if(!$("#n10"))nxt($("#sum")).id="n10"};
+}
+
+/* ===================== MODULE 11 — Weekly mission ===================== */
+function m11(el){
+  let saved=[];try{saved=JSON.parse(localStorage.getItem("mmp-days")||"[]")}catch(e){}
+  el.innerHTML=`<h2>🎯 MY WEEKLY EMOTIONAL MISSION</h2><h3>THE FACT OR STORY CHALLENGE</h3>
+  <div class="note">During this week, when something happens that makes you feel sad, angry, confused or worried, stop and ask yourself:<ol><li>What happened?</li><li>What am I assuming?</li><li>Do I have evidence?</li><li>Could there be another explanation?</li><li>What can I do?</li></ol></div>
+  <h3>My 5-day tracker</h3><div class="days">${[1,2,3,4,5].map(d=>`<label><input type="checkbox" data-d="${d}" ${saved.includes(d)?"checked":""}> Day ${d}</label>`).join("")}</div>
+  <p id="tp" class="small"></p><button class="btn" onclick="window.print()">🖨️ Print my card</button><button class="btn alt" onclick="restart()">↺ Restart the class</button>
+  ${mindy("You did it! Remember: what others do doesn't define who you are. 🌟")}`;
+  const up=()=>{const d=[...el.querySelectorAll("input:checked")].map(i=>+i.dataset.d);try{localStorage.setItem("mmp-days",JSON.stringify(d))}catch(e){}
+    $("#tp").textContent=d.length==5?"🎉 5 / 5 days! Mission complete!":`${d.length} / 5 days done.`};
+  el.querySelectorAll("input").forEach(i=>i.onchange=up);up();
+}
+
+const MODS=[m1,m2,m3,m4,m5,m6,m7,m8,m9,m10,m11];
+go(0);
+</script>
+</body>
+</html>
